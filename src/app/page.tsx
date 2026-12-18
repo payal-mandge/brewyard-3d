@@ -292,6 +292,8 @@ export default function HomePage() {
     "drinks"
   );
 
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
   const visibleCategories =
     activeMenuTab === "drinks" ? DRINK_CATEGORIES : KITCHEN_CATEGORIES;
 
@@ -314,44 +316,122 @@ export default function HomePage() {
   }, []);
 
   return (
-   <main className="relative min-h-screen bg-[#c0f2ac] text-[#F5EFE4] selection:bg-[#6E8B5E] selection:text-[#0C0A09]">
+   <main className="relative min-h-screen w-full overflow-x-clip bg-[#c0f2ac] text-[#F5EFE4] selection:bg-[#6E8B5E] selection:text-[#0C0A09]">
       {/* Fixed 3D Layer */}
       <BrewyardScene />
 
       {/* Minimal Top Navigation (10% Black + Deep Coffee/Pista + 10% Ivory) */}
-     <header className="fixed top-0 left-0 right-0 z-20 flex h-16 md:h-20 items-center justify-between px-6 md:px-14 backdrop-blur-md bg-[#0C0A09]/85 border-b border-[#6E8B5E]/25">
-        <a
-          href="#"
-          aria-label="The Brewyard Home"
-          className="inline-flex shrink-0 items-center"
-        >
-          <img
-            src="/images/logo/logo.png"
-            alt="The Brewyard"
-            className="h-14 w-auto max-w-[260px] object-contain md:h-16 md:max-w-[320px] scale-400 origin-left"
+   <header className="fixed top-0 left-0 right-0 z-30 flex h-16 md:h-20 items-center justify-between gap-2 px-4 sm:px-6 md:px-10 lg:px-14 backdrop-blur-md bg-[#0C0A09]/85 border-b border-[#6E8B5E]/25">
+  <a
+    href="#"
+    aria-label="The Brewyard Home"
+    className="inline-flex min-w-0 shrink items-center"
+  >
+    <img
+      src="/images/logo/logo.png"
+      alt="The Brewyard"
+      className="h-10 w-auto max-w-[125px] object-contain origin-left scale-[1.15] sm:h-12 sm:max-w-[190px] sm:scale-[1.5] md:h-14 md:max-w-[240px] md:scale-[2.2] lg:h-16 lg:max-w-[320px] lg:scale-[4]"
+    />
+  </a>
+
+  <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-[12px] lg:text-[13px] tracking-[0.16em] uppercase text-[#B5C9A8]">
+    <a href="#about" className="hover:text-[#F5EFE4] transition-colors">About</a>
+    <a href="#menu" className="hover:text-[#F5EFE4] transition-colors">Menu</a>
+    <a href="#events" className="hover:text-[#F5EFE4] transition-colors">Events</a>
+    <a href="#visit" className="hover:text-[#F5EFE4] transition-colors">Visit</a>
+  </nav>
+
+  <div className="relative z-20 flex shrink-0 items-center gap-2">
+    <a
+      href="#visit"
+      className="shrink-0 rounded-full border border-[#8BA87A]/45 bg-[#3F5237] px-3 py-1.5 text-[11px] font-medium tracking-[0.14em] uppercase text-[#F5EFE4]"
+    >
+      Reserve
+    </a>
+
+    <button
+      type="button"
+      onClick={() => setIsSidebarOpen(true)}
+      aria-label="Open menu"
+      className="flex md:hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#8BA87A] bg-[#1A1614] text-[#F5EFE4]"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+      {/* Mobile Sidebar Drawer */}
+      {isSidebarOpen && (
+        <div className="fixed inset-0 z-40 md:hidden">
+          {/* Dark Backdrop */}
+          <div
+            onClick={() => setIsSidebarOpen(false)}
+            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
           />
-        </a>
-        <nav className="hidden md:flex items-center gap-8 text-[13px] tracking-[0.16em] uppercase text-[#B5C9A8]">
-          <a href="#about" className="hover:text-[#F5EFE4] transition-colors">
-            About
-          </a>
-          <a href="#menu" className="hover:text-[#F5EFE4] transition-colors">
-            Menu
-          </a>
-          <a href="#events" className="hover:text-[#F5EFE4] transition-colors">
-            Events
-          </a>
-          <a href="#visit" className="hover:text-[#F5EFE4] transition-colors">
-            Visit
-          </a>
-        </nav>
-        <a
-          href="#visit"
-          className="shrink-0 rounded-full border border-[#8BA87A]/45 bg-[#3F5237] px-4 py-1.5 text-[13px] font-medium tracking-[0.14em] uppercase text-[#F5EFE4] hover:bg-[#F5EFE4] hover:text-[#0C0A09] hover:border-[#F5EFE4] transition-colors"
-        >
-          Reserve
-        </a>
-      </header>
+
+          {/* Slide-in Panel */}
+          <aside className="relative ml-auto flex h-full w-64 max-w-[80vw] flex-col justify-between border-l border-[#6E8B5E]/30 bg-[#0C0A09] p-6 shadow-2xl">
+            <div>
+              <div className="flex items-center justify-between border-b border-[#6E8B5E]/25 pb-4">
+                <span className="text-xs font-medium tracking-[0.2em] uppercase text-[#B5C9A8]">
+                  Menu
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsSidebarOpen(false)}
+                  aria-label="Close menu"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#6E8B5E]/35 text-lg leading-none text-[#F5EFE4] hover:bg-[#3F5237] transition-colors"
+                >
+                  ×
+                </button>
+              </div>
+
+              <nav className="mt-6 flex flex-col gap-5 text-sm tracking-[0.18em] uppercase text-[#F5EFE4]">
+                <a
+                  href="#about"
+                  onClick={() => setIsSidebarOpen(false)}
+                  className="hover:text-[#B5C9A8] transition-colors"
+                >
+                  About
+                </a>
+                <a
+                  href="#menu"
+                  onClick={() => setIsSidebarOpen(false)}
+                  className="hover:text-[#B5C9A8] transition-colors"
+                >
+                  Menu
+                </a>
+                <a
+                  href="#events"
+                  onClick={() => setIsSidebarOpen(false)}
+                  className="hover:text-[#B5C9A8] transition-colors"
+                >
+                  Events
+                </a>
+                <a
+                  href="#visit"
+                  onClick={() => setIsSidebarOpen(false)}
+                  className="hover:text-[#B5C9A8] transition-colors"
+                >
+                  Visit
+                </a>
+              </nav>
+            </div>
+
+            <a
+              href="#visit"
+              onClick={() => setIsSidebarOpen(false)}
+              className="w-full rounded-full border border-[#8BA87A]/45 bg-[#3F5237] py-2.5 text-center text-xs font-medium tracking-[0.16em] uppercase text-[#F5EFE4] hover:bg-[#F5EFE4] hover:text-[#0C0A09] transition-colors"
+            >
+              Reserve a Table
+            </a>
+          </aside>
+        </div>
+      )}
       {/* SECTION 1: HERO (Deep Pista + Dark Roast Coffee + Ivory + Black) */}
       <section className="relative z-10 mx-auto flex min-h-screen max-w-6xl items-center px-6 pt-20 md:px-14">
         <div className="max-w-lg rounded-3xl bg-[#466b37]/90 p-6 backdrop-blur-md border border-[#8BA87A]/25 md:p-8 shadow-2xl transition-all duration-700">
